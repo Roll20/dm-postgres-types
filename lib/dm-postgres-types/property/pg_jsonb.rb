@@ -29,7 +29,7 @@ module DataMapper
         when ::Hash, ::Array
           (load_raw_value) ? Oj.dump(value, mode: :compat) : value
         when ::String
-          (load_raw_value) ? value : Oj.load(value)
+          (load_raw_value) ? value : Oj.load(value, mode: :compat)
         else
           (load_raw_value) ? '{}' : {}
         end
